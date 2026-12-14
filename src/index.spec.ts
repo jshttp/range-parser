@@ -168,6 +168,15 @@ describe("parse(size, str)", () => {
     });
   });
 
+  it.each(["=0-9", "bytes =0-9", " bytes=0-9", "a/b=0-9", "bytes\t=0-9"])(
+    "should return code 1 for an invalid range unit in %j",
+    (header) => {
+      const result = parse(200, header);
+      expect(result.code).toBe(1);
+      expect(result.ranges).toEqual([]);
+    },
+  );
+
   it("should return code 1 for a header missing equals", () => {
     expect(parse(200, "malformed")).toEqual({ code: 1, type: "", ranges: [] });
   });
