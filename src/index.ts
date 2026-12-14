@@ -67,6 +67,9 @@ export function parse(size: number, str: string): Result {
   if (eqIndex === -1) return { code: 1, type: "", ranges };
 
   const type = str.slice(0, eqIndex).toLowerCase();
+  if (!/^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/.test(type)) {
+    return { code: 1, type, ranges: [] };
+  }
   const len = str.length;
   let index = eqIndex + 1;
   let code: Result["code"] = 0;
